@@ -1,0 +1,224 @@
+/* =========================================================
+   a3Footer.css - Clean Footer Styles (Fixed)
+   ========================================================= */
+
+:root {
+  --color-primary: #d4145a;
+  --color-primary-dark: #b5104a;
+  --color-text: #2b3333;
+  --color-text-light: #666;
+  --color-background: #ffffff;
+  --color-border: #e6e6e6;
+  --color-border-light: #eee;
+  --font-family: "Montserrat", sans-serif;
+}
+
+/* Reset & Base */
+* {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+main.main-content {
+  flex: 1;
+  background-color: #1e1e1e;
+  color: white;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Footer Container */
+.RdFooterMain {
+  background: #ffffff;
+  width: 100%;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Desktop Footer */
+.footer-desktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem 5%;
+  gap: 2rem;
+  width: 100%;
+  max-width: 100%; /* FIXED: Prevent overflow */
+  margin: 0 auto;
+  box-sizing: border-box; /* FIXED: Ensure padding is included in width */
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Logo & Social */
+.FooterAdinnLogo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.FooterSocIcons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.FootSocIcon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.FootSocIcon:hover {
+  opacity: 1;
+}
+
+/* Typography */
+.footer-column h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.footer-column a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: var(--color-primary);
+}
+
+.footer-column p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border-light);
+  margin-top: 0.5rem;
+  width: 100%;
+  max-width: 100%; /* FIXED: Prevent overflow */
+  box-sizing: border-box; /* FIXED: Ensure padding is included in width */
+}
+
+/* Mobile Footer - Hidden by default */
+.footer-mobile-navbar {
+  display: none;
+}
+
+/* ===== MOBILE STYLES ===== */
+@media screen and (max-width: 767px) {
+  /* Hide desktop footer */
+  .footer-desktop {
+    display: none;
+  }
+
+  /* Show mobile navbar - FIXED POSITIONING */
+  .footer-mobile-navbar {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background: #ffffff;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.25);
+    padding: 12px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100vw; /* FIXED: Ensure it doesn't exceed viewport width */
+    z-index: 1000;
+    box-sizing: border-box; /* FIXED: Ensure padding is included in width */
+  }
+
+  .footer-mobile-item {
+    text-align: center;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .footer-mobile-icon {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 4px;
+  }
+
+  /* Add space for mobile navbar */
+  .footer-bottom {
+    margin-bottom: 80px;
+  }
+
+  .FooterAdinnLogo {
+    width: 120px;
+  }
+  
+  /* FIXED: Ensure footer desktop padding doesn't cause issues on mobile */
+  .RdFooterMain {
+    padding: 0;
+  }
+}
+
+/* Small mobile optimization */
+@media screen and (max-width: 400px) {
+  .footer-mobile-item {
+    font-size: 0.8rem;
+  }
+  
+  .footer-mobile-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
